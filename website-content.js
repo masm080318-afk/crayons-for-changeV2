@@ -15,7 +15,7 @@ window.C4C_CONTENT = {
     philippines: { src: "/images/project-pitad-02.jpg", alt: "Students holding their learning kits during Project PITAD in the Philippines." },
     winterFair: { src: "/images/youth-business-workshop.jpg", alt: "Young people attending a Crayons for Change classroom workshop." },
     avyukth: { src: "/images/avyukth-salver-headshot.png", alt: "Portrait of Avyukth Salver, president and co-founder of Crayons for Change." },
-    mohammed: { src: "", alt: "Portrait of Mohammed Mansuri, co-founder of Crayons for Change." },
-    marketing: { src: "", alt: "" }
+    mohammed: { src: "/images/mohammed-mansuri.jpeg", alt: "Portrait of Mohammed Mansuri, vice president and co-founder of Crayons for Change." },
+    marketing: { src: "/images/abhi-madallapalli.jpeg", alt: "Portrait of Abhi Madallapalli, marketing coordinator and website manager for Crayons for Change." }
   }
 };
