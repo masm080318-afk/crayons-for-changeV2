@@ -16,6 +16,8 @@ window.C4C_CONTENT = {
     winterFair: { src: "/images/youth-business-workshop.jpg", alt: "Young people attending a Crayons for Change classroom workshop." },
     avyukth: { src: "/images/avyukth-salver-headshot.png", alt: "Portrait of Avyukth Salver, president and co-founder of Crayons for Change." },
     mohammed: { src: "/images/mohammed-mansuri.jpeg", alt: "Portrait of Mohammed Mansuri, vice president and co-founder of Crayons for Change." },
-    marketing: { src: "/images/abhi-madallapalli.jpeg", alt: "Portrait of Abhi Madallapalli, marketing coordinator and website manager for Crayons for Change." }
+    marketing: { src: "/images/abhi-madallapalli.jpeg", alt: "Portrait of Abhi Madallapalli, marketing coordinator and website manager for Crayons for Change." },
+    rohan: { src: "", alt: "Portrait of Rohan Singh, director of programs and operations for Crayons for Change." },
+    kunsh: { src: "/images/kunsh-sharma.png", alt: "Portrait of Kunsh Sharma, director of volunteer engagement for Crayons for Change." }
   }
 };
