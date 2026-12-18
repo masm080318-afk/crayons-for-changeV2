@@ -1,23 +1,29 @@
 (() => {
   const menu = document.querySelector('.menu-toggle');
   const navigation = document.getElementById('navigation');
-  const programsDropdown = document.querySelector('.programs-dropdown');
+  const dropdowns = [...navigation.querySelectorAll('.programs-dropdown')];
   const hoverNavigation = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 801px)');
-  let dropdownCloseTimer;
-  programsDropdown?.addEventListener('pointerenter', () => {
-    clearTimeout(dropdownCloseTimer);
-    if (hoverNavigation.matches) programsDropdown.open = true;
-  });
-  programsDropdown?.addEventListener('pointerleave', () => {
-    if (hoverNavigation.matches) dropdownCloseTimer = setTimeout(() => {
-      if (!programsDropdown.contains(document.activeElement)) programsDropdown.open = false;
-    }, 180);
-  });
+  for (const dropdown of dropdowns) {
+    let closeTimer;
+    dropdown.addEventListener('pointerenter', () => {
+      clearTimeout(closeTimer);
+      if (!hoverNavigation.matches) return;
+      dropdowns.filter(other => other !== dropdown).forEach(other => { other.open = false; });
+      dropdown.open = true;
+    });
+    dropdown.addEventListener('pointerleave', () => {
+      if (hoverNavigation.matches) closeTimer = setTimeout(() => {
+        if (!dropdown.contains(document.activeElement)) dropdown.open = false;
+      }, 180);
+    });
+    dropdown.addEventListener('focusout', event => {
+      if (!dropdown.contains(event.relatedTarget)) dropdown.open = false;
+    });
+  }
   const closeMenu = () => {
-    clearTimeout(dropdownCloseTimer);
     menu.setAttribute('aria-expanded', 'false');
     navigation.classList.remove('is-open');
-    if (programsDropdown) programsDropdown.open = false;
+    dropdowns.forEach(dropdown => { dropdown.open = false; });
   };
   menu.addEventListener('click', () => {
     const expanded = menu.getAttribute('aria-expanded') === 'true';
@@ -28,9 +34,12 @@
     if (event.target.closest('a')) closeMenu();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && programsDropdown?.open) {
-      programsDropdown.open = false;
-      programsDropdown.querySelector('summary').focus();
+    if (event.key !== 'Escape') return;
+    const openDropdown = dropdowns.find(dropdown => dropdown.open && dropdown.contains(document.activeElement))
+      ?? dropdowns.find(dropdown => dropdown.open);
+    if (openDropdown) {
+      openDropdown.open = false;
+      openDropdown.querySelector('summary').focus();
       return;
     }
     if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
@@ -40,10 +49,9 @@
   });
   document.addEventListener('click', event => {
     if (!event.target.closest('.site-header')) closeMenu();
-    else if (programsDropdown && !programsDropdown.contains(event.target)) programsDropdown.open = false;
-  });
-  programsDropdown?.addEventListener('focusout', event => {
-    if (!programsDropdown.contains(event.relatedTarget)) programsDropdown.open = false;
+    else dropdowns.forEach(dropdown => {
+      if (!dropdown.contains(event.target)) dropdown.open = false;
+    });
   });
   window.matchMedia('(min-width: 801px)').addEventListener('change', closeMenu);
   document.getElementById('year').textContent = new Date().getFullYear();

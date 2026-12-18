@@ -51,4 +51,47 @@ nav{gap:22px}.site-header .brand-logo{width:205px}.back-to-top span{display:inli
 @media(max-width:600px){.impact-report-preview{padding:8px}.report-preview-link>span{right:12px;bottom:12px}}
 
 /* FCUSD FIT project photography. */
-.fit-card-photo{height:310px;padding:18px;background:#dce5ff}.fit-card-photo img{width:100%;height:100%;display:block;object-fit:contain;border-radius:7px}.fit-gallery .project-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px;margin-inline:auto}.fit-gallery .project-gallery-grid figure:first-child{grid-column:auto}.fit-gallery .project-gallery-grid img{aspect-ratio:3/4;object-fit:contain;background:white}@media(max-width:600px){.fit-gallery .project-gallery-grid{grid-template-columns:1fr}}
+.fit-gallery .project-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px;margin-inline:auto}.fit-gallery .project-gallery-grid figure:first-child{grid-column:auto}.fit-gallery .project-gallery-grid img{aspect-ratio:3/4;object-fit:contain;background:white}@media(max-width:600px){.fit-gallery .project-gallery-grid{grid-template-columns:1fr}}
+
+.projects .project-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 30px);
+}
+.projects .project-card { display: flex; flex-direction: column; min-width: 0; }
+.project-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.fit-project-card .project-card-image { object-position: center 52%; }
+.projects .project-body { padding: clamp(16px, 2vw, 26px); flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.projects .project-body h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); margin: 10px 0; }
+.projects .project-body .text-link { margin-top: auto; padding-top: 14px; }
+.project-detail-hero { padding-inline: max(5%, calc((100% - 1376px) / 2)); }
+.project-hero-inner { display: grid; gap: clamp(20px, 4vw, 64px); }
+.project-hero-inner.has-project-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; }
+.project-hero-title h1 { margin: 12px 0 0; overflow-wrap: anywhere; }
+.project-hero-inner .project-fact-row { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.project-hero-inner .project-fact-row > div { border: 1px solid #17275326; border-radius: 8px; padding: 12px 16px; background: #ffffff66; }
+.project-gallery .project-gallery-grid { margin-inline: auto; max-width: 1376px; }
+.site-header { padding-inline: max(4%, calc((100% - 1440px) / 2)); }
+.give h2 { margin-top: 0; }
+
+@media (max-width: 800px) {
+  #navigation { max-height: calc(100dvh - 88px); overflow-y: auto; }
+  .programs-menu::before { display: none; }
+  .project-hero-inner.has-project-facts { grid-template-columns: minmax(0, 1fr); }
+  .project-hero-inner .project-fact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-gallery .project-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-gallery .project-gallery-grid figure:first-child { grid-column: auto; }
+  .project-gallery .project-gallery-grid.single-photo { grid-template-columns: minmax(0, 820px); }
+}
+@media (max-width: 680px) {
+  .projects .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-card-image { aspect-ratio: 16 / 10; }
+  .project-gallery .project-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .project-hero-inner .project-fact-row { grid-template-columns: minmax(0, 1fr); }
+}
