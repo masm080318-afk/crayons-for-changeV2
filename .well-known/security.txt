@@ -1,3 +1,4 @@
-Contact: mailto:hello@crayonsforchange.org
+Contact: https://crayons4change.org/contact/
 Preferred-Languages: en
 Canonical: https://crayons4change.org/.well-known/security.txt
+Expires: 2027-12-31T00:00:00.000Z
